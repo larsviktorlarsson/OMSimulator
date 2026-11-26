@@ -941,8 +941,13 @@ class System:
     componentSolver = {}
     # dict to group connections by solver unit
     solver_connections = defaultdict(list)
+<<<<<<< HEAD
     # connections where neither endpoint is a component (a pure system/
     # subsystem boundary-connector pass-through), see the loop in processElements
+=======
+    # Boundary chains are resolved during instantiation, either as live
+    # component connections or value copies.
+>>>>>>> 5d62085d17f4999a7bcdbd9f2d332c1d4831a6bd
     boundary_connections = []
 
     # process the elements
@@ -1102,8 +1107,11 @@ class System:
 
       if connection.suppressUnitConversion:
         connection_info["suppress unit conversion"] = True
+<<<<<<< HEAD
 
       ## add linear transformation info if available
+=======
+>>>>>>> 5d62085d17f4999a7bcdbd9f2d332c1d4831a6bd
       if connection.linearTransformation:
         connection_info["linear transformation"] = {
           "factor": connection.linearTransformation.factor,
@@ -1111,6 +1119,7 @@ class System:
         }
 
       if startSolver is None and endSolver is None:
+<<<<<<< HEAD
         # Neither endpoint is a component -- a pure top-level/subsystem
         # boundary-connector pass-through (e.g. a top-level input exposing a
         # subsystem's own input). OMSimulator's WC master algorithm has no
@@ -1118,6 +1127,10 @@ class System:
         # ("[updateDependencyGraphs] failed for ..." at initialize, confirmed
         # by direct Capi testing), so this is never turned into a live
         # oms_addConnection. See _resolveBoundaryConnections.
+=======
+        # Neither endpoint is a component. OMSimulator rejects an edge between
+        # two system connectors, so InstantiatedModel resolves these chains.
+>>>>>>> 5d62085d17f4999a7bcdbd9f2d332c1d4831a6bd
         boundary_connections.append(connection_info)
         continue
 
