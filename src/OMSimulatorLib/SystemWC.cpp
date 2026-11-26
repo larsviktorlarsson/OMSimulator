@@ -182,8 +182,6 @@ oms_status_enu_t oms::SystemWC::importFromSSD_SimulationInformation(const pugi::
 
 oms_status_enu_t oms::SystemWC::instantiate()
 {
-  time = getModel().getStartTime();
-
   for (const auto& subsystem : getSubSystems())
     if (oms_status_ok != subsystem.second->instantiate())
       return oms_status_error;
@@ -328,14 +326,12 @@ oms_status_enu_t oms::SystemWC::reset()
     if (oms_status_ok != component.second->reset())
       return oms_status_error;
 
-  time = getModel().getStartTime();
-
   return oms_status_ok;
 }
 
 oms_status_enu_t oms::SystemWC::doStep()
 {
-  auto start = std::chrono::steady_clock::now() + std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(time));
+  auto start = std::chrono::steady_clock::now() - std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(time));
 
   if (solverMethod == oms_solver_wc_mav || solverMethod == oms_solver_wc_mav2)
   {
@@ -653,7 +649,6 @@ oms_status_enu_t oms::SystemWC::stepUntil(double stopTime)
   updateInputs(eventGraph);
 
   ComRef modelName = this->getModel().getCref();
-  auto start = std::chrono::steady_clock::now() + std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(time));
 
   fmi2Status fmi_status;
   double startTime = time;
